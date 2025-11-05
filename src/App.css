@@ -1,0 +1,366 @@
+/* App-level components and layout */
+.app-root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: rgb(var(--bg));
+  /* Use the site text color for header content so labels/buttons are visible on light backgrounds */
+  color: rgb(var(--text));
+  box-shadow: var(--shadow-1);
+}
+.brand {
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 0.2px;
+  color: rgb(var(--accent));
+}
+.nav {
+  display: flex;
+  gap: 8px;
+  margin-left: 24px;
+}
+.nav button {
+  background: transparent;
+  border: 0;
+  color: rgba(var(--accent), 1);
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.nav button:hover {
+  background: rgba(var(--accent), 0.06);
+}
+.nav button.active {
+  background: rgba(var(--accent), 0.12);
+  box-shadow: inset 0 -2px 0 rgba(var(--accent), 0.08);
+}
+
+.user-select {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.user-select label {
+  color: rgba(var(--text), 0.85);
+  font-size: 13px;
+}
+.user-select select {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: none;
+  background: rgba(var(--card), 0.06);
+  color: rgb(var(--text));
+}
+.user-select .secondary {
+  margin-left: 8px;
+  padding: 8px 10px;
+}
+
+/* Main container */
+.main-area {
+  padding: 28px 20px;
+  flex: 1;
+}
+.page {
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+/* Cards */
+.card {
+  background: rgb(var(--card));
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-1);
+  margin-bottom: 18px;
+}
+
+/* Issues */
+.issue-card {
+  background: rgb(var(--card));
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 12px rgba(2, 6, 23, 0.04);
+  border: 1px solid rgba(2, 6, 23, 0.04);
+}
+.issue-card.flagged {
+  border-color: rgba(var(--danger), 0.9);
+  background: linear-gradient(180deg, rgba(var(--danger), 0.04), rgba(var(--card), 1));
+}
+.issue-card h3 {
+  margin: 0 0 6px 0;
+}
+.issue-card small {
+  color: rgb(var(--muted));
+}
+.issue-card p {
+  margin: 8px 0;
+}
+.issue-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.issue-actions button {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(2, 6, 23, 0.06);
+  background: transparent;
+}
+.issue-actions button:hover {
+  background: rgba(var(--card), 0.04);
+}
+
+.comments {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(2, 6, 23, 0.06);
+}
+.comment {
+  padding: 8px 0;
+}
+.comment small {
+  color: rgb(var(--muted));
+}
+
+/* Forms */
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: rgb(var(--text));
+}
+input[type='text'],
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(2, 6, 23, 0.06);
+  background: rgb(var(--card));
+  outline: none;
+}
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Ensure forms are interactive and above low z-index decorations */
+.report-form,
+.report-form input,
+.report-form textarea,
+.report-form select {
+  position: relative;
+  z-index: 2;
+}
+button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  /* default button text should use the main text color so labels are visible */
+  color: rgb(var(--text));
+}
+button.secondary {
+  background: transparent;
+  border: 1px solid rgba(var(--accent), 0.18);
+  color: rgb(var(--accent));
+  padding: 8px 12px;
+}
+button.danger {
+  background: rgb(var(--accent));
+  /* keep white text for contrast */
+  color: #1810f4;
+}
+.btn-primary-local {
+  background: rgb(var(--accent));
+  color: #3b12e1;
+}
+
+/* Quick actions and utilities */
+.quick-actions {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+/* Admin / lists */
+.issue-list .policy-issue {
+  background: linear-gradient(180deg, rgba(var(--card), 1), rgba(var(--card), 0.98));
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  border: 1px solid rgba(2, 6, 23, 0.03);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+  .user-select {
+    display: none;
+  }
+  .brand {
+    font-size: 18px;
+  }
+  .main-area {
+    padding: 18px;
+  }
+}
+
+/* role badges */
+.role-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(2, 6, 23, 0.06);
+  color: rgb(var(--muted));
+  font-weight: 600;
+}
+.role-citizen {
+  background: rgba(17, 79, 236, 0.9);
+  color: #e1e0f1;
+}
+.role-politician {
+  background: rgba(53, 14, 209, 0.95);
+  color: #e1e3e3;
+}
+.role-moderator {
+  background: rgba(58, 16, 222, 0.95);
+  color: #eee7e3;
+}
+.role-admin {
+  background: rgba(6, 29, 241, 0.95);
+  color: #f9f6f7;
+}
+
+/* small utilities */
+.read-the-docs {
+  color: rgb(var(--muted));
+  font-size: 14px;
+}
+
+/* Hero section for dashboard */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.hero-left {
+  flex: 1;
+}
+.hero-left h1 {
+  font-size: 28px;
+  margin: 0 0 8px;
+  color: rgb(var(--text));
+}
+.hero-left p {
+  margin: 0;
+  color: rgb(var(--muted));
+}
+.hero-right {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.hero-right .stat {
+  background: linear-gradient(180deg, rgba(var(--card), 1), rgba(var(--card), 0.98));
+  padding: 12px 16px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-1);
+  text-align: center;
+}
+.hero-right .stat h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.hero-right .stat small {
+  color: rgb(var(--muted));
+}
+
+@media (max-width: 800px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .hero-right {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+/* Footer */
+.site-footer {
+  background: linear-gradient(180deg, rgba(var(--card), 1), rgba(var(--card), 0.98));
+  border-top: 1px solid rgba(2, 6, 23, 0.03);
+  padding: 30px 0;
+  margin-top: 20px;
+}
+.footer-inner {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 12px;
+}
+.footer-brand .brand {
+  font-weight: 800;
+  color: rgb(var(--accent));
+  font-size: 18px;
+}
+.footer-links {
+  display: flex;
+  gap: 28px;
+}
+.footer-links h4 {
+  margin: 0 0 8px 0;
+}
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-links li {
+  margin-bottom: 6px;
+}
+.footer-links a {
+  color: rgb(var(--text));
+  opacity: 0.9;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(2, 6, 23, 0.03);
+  padding-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 700px) {
+  .footer-inner {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .footer-links {
+    flex-wrap: wrap;
+  }
+}

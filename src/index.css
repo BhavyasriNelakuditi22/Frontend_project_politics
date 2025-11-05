@@ -1,0 +1,225 @@
+/* --------------------------------------------------------------
+   index.css — Base and system styles (professional, accessible)
+   - Reset and sensible defaults
+   - Responsive type scale
+   - Color system with light/dark support
+   - Focus outlines, reduced-motion, utilities
+   -------------------------------------------------------------- */
+
+/* Normalize-ish reset (lightweight) */
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#root {
+  height: 100%;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+    Arial;
+  /* --text and --bg store RGB triplets (e.g. "15 23 42"). Use them via rgb() so properties are valid */
+  color: rgb(var(--text));
+  background: rgb(var(--bg));
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+img,
+picture,
+video,
+canvas {
+  max-width: 100%;
+  display: block;
+}
+/* Make sure form controls inherit fonts and have readable text color/caret.
+   Also ensure they accept pointer events in case something globally altered them. */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: rgb(var(--text));
+  caret-color: rgb(var(--text));
+  pointer-events: auto;
+}
+
+/* Placeholder styling that uses the RGB variables */
+::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: rgba(var(--muted), 0.6);
+}
+
+/* CSS variables: light by default, dark supported below */
+:root {
+  --accent: 37 99 235; /* RGB for easier opacity use */
+  --danger: 239 68 68;
+  --muted: 100 116 139;
+  --card: 255 255 255;
+  --bg: 248 250 252; /* light surface */
+  --surface-elev-1: 255 255 255;
+  --text: 15 23 42; /* slate-900 */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --shadow-1: 0 6px 18px rgba(2, 6, 23, 0.06);
+  --container-width: 1100px;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: 96 165 250; /* lighter in dark */
+    --danger: 255 99 99;
+    --muted: 148 163 184;
+    --card: 17 24 39; /* slate-900 */
+    --bg: 2 6 23; /* near-black */
+    --surface-elev-1: 8 12 20;
+    --text: 226 232 240; /* slate-200 */
+    --shadow-1: 0 8px 30px rgba(2, 6, 23, 0.5);
+  }
+}
+
+/* Responsive root font size */
+html {
+  font-size: 16px;
+}
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+@media (min-width: 1200px) {
+  html {
+    font-size: 17px;
+  }
+}
+
+/* Headings and text */
+h1,
+h2,
+h3,
+h4,
+h5 {
+  margin: 0 0 0.5rem 0;
+  color: rgb(var(--text));
+  font-weight: 700;
+}
+p,
+li,
+small {
+  color: rgb(var(--muted));
+  margin: 0 0 0.7rem 0;
+}
+
+/* Links */
+a {
+  color: rgb(var(--accent));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-color: rgba(var(--accent), 0.9);
+}
+
+/* Buttons: use system accent color via CSS variables */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: rgb(var(--accent));
+  color: #5611f5;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-1);
+}
+.btn-primary {
+  background: rgb(var(--accent));
+  color: #242ad6;
+  box-shadow: var(--shadow-1);
+  border-radius: 10px;
+}
+.btn-ghost {
+  background: transparent;
+  border: 1px solid rgba(var(--accent), 0.16);
+  color: rgb(var(--accent));
+}
+.btn-danger {
+  /* Danger visually maps to accent blue per request to make buttons blue */
+  background: rgb(var(--accent));
+  color: #361fe4;
+}
+.btn:focus {
+  outline: 3px solid rgba(var(--accent), 0.18);
+  outline-offset: 2px;
+}
+
+/* Utility container */
+.container {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Helpers */
+.visually-hidden {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}
+.muted {
+  color: rgb(var(--muted));
+}
+
+/* Accessibility */
+:focus {
+  outline-offset: 3px;
+}
+:focus-visible {
+  outline: 3px solid rgba(var(--accent), 0.18);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Debug UI helpers
+   Enable by toggling the `debug-ui` class on the <body> element (e.g. in DevTools):
+   document.body.classList.add('debug-ui')
+   This outlines buttons, inputs and shows hit-test borders to find overlapping elements.
+*/
+body.debug-ui button,
+body.debug-ui .btn,
+body.debug-ui input,
+body.debug-ui textarea,
+body.debug-ui select {
+  outline: 3px dashed magenta !important;
+  outline-offset: 4px !important;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.12) !important;
+}
+
+/* Visualize stacking order (z-index) with a faint overlay */
+body.debug-ui * {
+  position: relative;
+}
+body.debug-ui *::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgba(255,0,255,0.06);
+}
+
